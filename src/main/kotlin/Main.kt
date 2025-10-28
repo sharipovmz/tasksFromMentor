@@ -13,12 +13,13 @@ fun main() {
 //
 //    “Не рабочее время”.
     print("час(0-23): ")
-    val hour = readlnOrNull()?.toByteOrNull() ?: return
+    val hour = readlnOrNull()?.toIntOrNull() ?: return
     print("минуты (0–59): ")
-    val min = readlnOrNull()?.toByteOrNull() ?: return
+    val min = readlnOrNull()?.toIntOrNull() ?: return
 
     when {
-        hour in 9..18 && min in 0..59 -> println("Рабочее время")
+        hour in 9 until 19 && min == 0 -> println("Рабочее время")
+        hour in 9 .. 17 && min in 0..59 -> println("Рабочее время")
         else -> println("Не рабочее время")
     }
 
